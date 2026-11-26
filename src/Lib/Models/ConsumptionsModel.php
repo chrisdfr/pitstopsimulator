@@ -9,7 +9,7 @@
 
 namespace Lib\Models;
 
-use Blackfox\Database\Model;
+use ChrisDfr\Framework\Database\Model;
 use Lib\Entities\Consumption;
 
 abstract class ConsumptionsModel extends Model

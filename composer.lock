@@ -4,56 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1083a470dad9138155a40248d0738d18",
+    "content-hash": "129af9d48a8e90ebccffdb2188284259",
     "packages": [
-        {
-            "name": "blackfox/framework",
-            "version": "v1.4.8",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/chrisdfr/framework.git",
-                "reference": "2478b3fafc4c7bda58bbd0e9ddfdd746182f54bc"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/chrisdfr/framework/zipball/2478b3fafc4c7bda58bbd0e9ddfdd746182f54bc",
-                "reference": "2478b3fafc4c7bda58bbd0e9ddfdd746182f54bc",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.2",
-                "twig/twig": "^3.14"
-            },
-            "require-dev": {
-                "symfony/var-dumper": "^7.1"
-            },
-            "type": "framework",
-            "autoload": {
-                "psr-4": {
-                    "Blackfox\\": "src/Blackfox/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Christophe Dufour",
-                    "email": "blackfox@proximus.be"
-                }
-            ],
-            "description": "Le framework Blackfox",
-            "keywords": [
-                "blackfox",
-                "framework"
-            ],
-            "support": {
-                "issues": "https://github.com/BlackFoxFire/framework/issues",
-                "source": "https://github.com/BlackFoxFire/framework/tree/v1.4.8"
-            },
-            "time": "2025-06-11T17:56:05+00:00"
-        },
         {
             "name": "chrisdfr/digitalchaintest",
             "version": "v1.0.3",
@@ -94,6 +46,44 @@
                 "source": "https://github.com/chrisdfr/digitalchaintest/tree/v1.0.3"
             },
             "time": "2026-11-22T23:30:01+00:00"
+        },
+        {
+            "name": "chrisdfr/framework",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "/var/www/html/blackfox/framework",
+                "reference": "3363e7f2f48dbb35165d36eadeed8418a035e11a"
+            },
+            "require": {
+                "php": ">=8.4",
+                "twig/twig": "^3.14"
+            },
+            "require-dev": {
+                "symfony/var-dumper": "^7.1"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "ChrisDfr\\Framework\\": "src/"
+                }
+            },
+            "license": [
+                "LGPL-2.1-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Christophe Dufour",
+                    "email": "chrisdfr@proximus.be"
+                }
+            ],
+            "description": "Le framework Blackfox",
+            "keywords": [
+                "blackfox",
+                "framework"
+            ],
+            "time": "2026-11-26T15:45:43+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -506,7 +496,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "chrisdfr/framework": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {},

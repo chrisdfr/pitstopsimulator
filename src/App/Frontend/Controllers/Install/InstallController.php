@@ -9,10 +9,10 @@
 
 namespace App\Frontend\Controllers\Install;
 
-use Blackfox\BackController;
-use Blackfox\HTTPRequest;
-use Blackfox\Config\Enums\AreaConfig;
-use Blackfox\Database\PDOFactory;
+use ChrisDfr\Framework\BackController;
+use ChrisDfr\Framework\HTTPRequest;
+use ChrisDfr\Framework\Config\Enums\AreaConfig;
+use ChrisDfr\Framework\Database\PDOFactory;
 
 class InstallController extends BackController
 {

@@ -9,7 +9,7 @@
 
 namespace App\Frontend\Routes;
 
-use Blackfox\Router\Router;
+use ChrisDfr\Framework\Router\Router;
 
 Router::set("/", "Acc", "index");
 Router::set("/estimate-([0-9]+)-([0-9]+)", "Acc", "estimate", "car,circuit");

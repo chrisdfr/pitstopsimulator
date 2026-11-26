@@ -9,8 +9,8 @@
 
 namespace App\Frontend\Controllers\Acc;
 
-use Blackfox\BackController;
-use Blackfox\HTTPRequest;
+use ChrisDfr\Framework\BackController;
+use ChrisDfr\Framework\HTTPRequest;
 
 class AccController extends BackController
 {
@@ -30,7 +30,7 @@ class AccController extends BackController
 
         $datas = array(
             'includeJS' => true,
-            'user' => $this->app()->user(),
+            'user' => $this->app->user,
             'cars' => $cars,
             'circuits' => $circuits
         );

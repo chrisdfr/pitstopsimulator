@@ -9,8 +9,8 @@
 
  namespace Lib\Entities;
 
- use Blackfox\Entities\Entity;
- use Blackfox\DigitalChainTest\DigitalChainTest;
+ use ChrisDfr\Framework\Entities\Entity;
+ use ChrisDfr\Framework\DigitalChainTest\DigitalChainTest;
 
  class Consumption extends Entity
  {

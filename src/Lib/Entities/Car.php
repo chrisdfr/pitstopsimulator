@@ -9,7 +9,7 @@
 
  namespace Lib\Entities;
 
- use Blackfox\Entities\Entity;
+ use ChrisDfr\Framework\Entities\Entity;
 
  class Car extends Entity
  {

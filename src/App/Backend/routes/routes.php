@@ -9,7 +9,7 @@
 
 namespace App\Backend\Routes;
 
-use Blackfox\Router\Router;
+use ChrisDfr\Framework\Router\Router;
 
 Router::set("/admin/", "Acc", "consumptions");
 
