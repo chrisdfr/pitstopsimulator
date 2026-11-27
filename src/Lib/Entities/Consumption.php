@@ -7,17 +7,16 @@
  * Classe modélisant une consommation
  */
 
- namespace Lib\Entities;
+namespace Lib\Entities;
 
- use ChrisDfr\Framework\Entities\Entity;
- use ChrisDfr\Framework\DigitalChainTest\DigitalChainTest;
+use ChrisDfr\Framework\Entities\Entity;
 
- class Consumption extends Entity
- {
+class Consumption extends Entity
+{
     const BAD_IDCAR     = 1;
     const BAD_IDCIRCUIT = 2;
     const BAD_VALUE     = 3;
-    
+
     // Id d'une voiture
     protected int $id_car;
     // id d'un circuit
@@ -76,8 +75,7 @@
      */
     public function setId_car(int $id_car): void
     {
-        if(DigitalChainTest::isInt($id_car) && DigitalChainTest::isPositive($id_car))
-        {
+        if($id_car > 0) {
             $this->id_car = $id_car;
         }
     }
@@ -91,8 +89,7 @@
      */
     public function setId_circuit(int $id_circuit): void
     {
-        if(DigitalChainTest::isInt($id_circuit) && DigitalChainTest::isPositive($id_circuit))
-        {
+        if($id_circuit > 0) {
             $this->id_circuit = $id_circuit;
         }
     }
@@ -106,8 +103,7 @@
      */
     public function setValue(int|float $value): void
     {
-        if(DigitalChainTest::isBetween($value, 1, 15))
-        {
+        if($value >= 1 && $value <= 15) {
             $this->value = $value;
         }
     }
@@ -134,9 +130,9 @@
      * @return bool
      * Retourne true en cas de succès, sinon false
      */
-	public function isValid(): bool
-	{
-		return !$this->hasErrors() && !empty($this->id_car) && !empty($this->id_circuit) && !empty($this->value);
+    public function isValid(): bool
+    {
+        return !$this->hasErrors() && !empty($this->id_car) && !empty($this->id_circuit) && !empty($this->value);
     }
 
     /**
@@ -159,9 +155,9 @@
      * 
      * @return string
      */
-	public function __toString(): string
-	{
-		return $this->value;
-	}
+    public function __toString(): string
+    {
+        return $this->value;
+    }
 
 }
