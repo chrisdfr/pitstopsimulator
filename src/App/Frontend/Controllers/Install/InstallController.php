@@ -65,7 +65,7 @@ class InstallController extends BackController
                 $this->app->config()->set('installed', true, AreaConfig::Global);
                 $this->app->config()->write();
 
-                $this->app->httpResponse()->redirect("/");
+                $this->app->httpResponse->redirect("/");
             }
 
             $this->view->setData($datas);

@@ -38,9 +38,9 @@ class ConnectionController extends BackController
                password_verify($password, Config::$setting['backend']['password'])) {
             //if($username == $this->app->config()['backend']['admin'] && 
                //password_verify($password, $this->app->config()['backend']['password'])) {
-                $this->app->user()->setAuthenticated(true);
-                $this->app->user()->set('security', bin2hex(random_bytes(32)));
-                $this->app->httpResponse()->redirect(Link::$setting['url_admin']);
+                $this->app->user->setAuthenticated(true);
+                $this->app->user->set('security', bin2hex(random_bytes(32)));
+                $this->app->httpResponse->redirect(Link::$setting['url_admin']);
 
                 if($request->postKeyExists('rememberMe')) {
                     /*
@@ -56,7 +56,7 @@ class ConnectionController extends BackController
 						'samesite' => "Strict"
                     );
 
-                    $this->app->httpResponse()->setCookie("rememberMe", "", $cookieDatas);
+                    $this->app->httpResponse->setCookie("rememberMe", "", $cookieDatas);
                     */
                 }
             }

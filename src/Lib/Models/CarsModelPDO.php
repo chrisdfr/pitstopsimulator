@@ -42,7 +42,7 @@ class CarsModelPDO extends CarsModel
     {
         $sql = " update cars set model=?, favorite=? where id=?";
 
-        $request = $this->execute($sql, [$car, (int)$car->favorite(), $car->id()]);
+        $request = $this->execute($sql, [$car, (int)$car->favorite(), $car->id]);
         $counter = $request->rowCount();
         $request->closeCursor();
 

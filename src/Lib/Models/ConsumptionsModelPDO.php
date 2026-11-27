@@ -50,7 +50,7 @@ class ConsumptionsModelPDO extends ConsumptionsModel
 
         $datas = array(
             $consumption->value(),
-            $consumption->id()
+            $consumption->id
         );
 
         $request = $this->execute($sql, $datas);

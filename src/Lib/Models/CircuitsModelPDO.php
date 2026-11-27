@@ -42,7 +42,7 @@ class CircuitsModelPDO extends CircuitsModel
     {
         $sql = " update circuits set name=? where id=?";
 
-        $request = $this->execute($sql, [$circuit, $circuit->id()]);
+        $request = $this->execute($sql, [$circuit, $circuit->id]);
         $counter = $request->rowCount();
         $request->closeCursor();
 

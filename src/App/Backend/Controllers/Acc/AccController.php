@@ -54,18 +54,18 @@ class AccController extends BackController
                         throw new \Exception("Erreur de communication avec la base de données.");
                     }
 
-                    $this->app()->user()->setMessage("Modèle de voiture ajouté avec success.");
+                    $this->app->user->setMessage("Modèle de voiture ajouté avec success.");
                 }
                 else {
-                    $this->app()->user()->setMessage("Erreur! Aucune modification effectuée.", true);
+                    $this->app->user->setMessage("Erreur! Aucune modification effectuée.", true);
                 }
             }
             else {
-                $this->app()->user()->setMessage("Modèle déjà présent dans la base de données.", true);
+                $this->app->user->setMessage("Modèle déjà présent dans la base de données.", true);
             }
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_cars']);
+        $this->app->httpResponse->redirect(Link::$setting['url_cars']);
     }
 
     /**
@@ -80,16 +80,16 @@ class AccController extends BackController
         $security = $request->getFromGet('security');
         $idCar = $request->getFromGet('idCar');
 
-        if(strcmp($security, $this->app->user()->get('security')) != 0) {
-            $this->app->user()->setMessage("Erreur: Jeton de sécurité invalide.", true);
-            $this->app->httpResponse()->redirect(Link::$setting['url_cars']);
+        if(strcmp($security, $this->app->user->get('security')) != 0) {
+            $this->app->user->setMessage("Erreur: Jeton de sécurité invalide.", true);
+            $this->app->httpResponse->redirect(Link::$setting['url_cars']);
         }
 
         $carMan = $this->modelFactory->create('Cars');
 
         if(!$datas['car'] = $carMan->searchById($idCar)) {
-            $this->app->user()->setMessage("Erreur: Voiture introuvable en base de données.", true);
-            $this->app->httpResponse()->redirect(Link::$setting['url_cars']);
+            $this->app->user->setMessage("Erreur: Voiture introuvable en base de données.", true);
+            $this->app->httpResponse->redirect(Link::$setting['url_cars']);
         }
 
         $this->view->setData($datas);
@@ -107,9 +107,9 @@ class AccController extends BackController
         $security = $request->getFromGet('security');
         $idCar = $request->getFromGet('idCar');
 
-        if(strcmp($security, $this->app->user()->get('security')) != 0) {
-            $this->app->user()->setMessage("Erreur: Jeton de sécurité invalide.", true);
-            $this->app->httpResponse()->redirect(Link::$setting['url_cars']);
+        if(strcmp($security, $this->app->user->get('security')) != 0) {
+            $this->app->user->setMessage("Erreur: Jeton de sécurité invalide.", true);
+            $this->app->httpResponse->redirect(Link::$setting['url_cars']);
         }
 
         if ($request->formIsSubmit()) {
@@ -117,8 +117,8 @@ class AccController extends BackController
             $datas['model'] = $request->getFromPost('car');
             
             if ($carMan->searchModel($datas['model'])) {
-                $this->app()->user()->setMessage("Modèle déjà présent dans la base de données.", true);
-                $this->app->httpResponse()->redirect(Link::$setting['url_editCar'] . $security . "-" . $idCar);
+                $this->app->user->setMessage("Modèle déjà présent dans la base de données.", true);
+                $this->app->httpResponse->redirect(Link::$setting['url_editCar'] . $security . "-" . $idCar);
             }
 
             if($car = $carMan->searchById($idCar)) {
@@ -129,18 +129,18 @@ class AccController extends BackController
                         throw new \Exception("Erreur de communication avec la base de données.");
                     }
 
-                    $this->app()->user()->setMessage("Voiture modifiée avec success.");
+                    $this->app->user->setMessage("Voiture modifiée avec success.");
                 }
                 else {
-                    $this->app()->user()->setMessage("Erreur! Aucune modification effectuée.", true);
+                    $this->app->user->setMessage("Erreur! Aucune modification effectuée.", true);
                 }
             }
             else {
-                $this->app->user()->setMessage("Erreur: Voiture introuvable en base de données.", true);
+                $this->app->user->setMessage("Erreur: Voiture introuvable en base de données.", true);
             }
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_cars']);
+        $this->app->httpResponse->redirect(Link::$setting['url_cars']);
     }
 
     /**
@@ -155,7 +155,7 @@ class AccController extends BackController
         $security = $request->getFromGet('security');
         $idCar = $request->getFromGet('idCar');
 
-        if (strcmp($security, $this->app->user()->get('security')) == 0) {
+        if (strcmp($security, $this->app->user->get('security')) == 0) {
             $carMan = $this->modelFactory->create('Cars');
 
             if ($car = $carMan->searchById($idCar)) {
@@ -166,21 +166,21 @@ class AccController extends BackController
                 }
 
                 if ($car->favorite()) {
-                    $this->app->user()->setMessage("Voiture ajoutée aux favorites.");
+                    $this->app->user->setMessage("Voiture ajoutée aux favorites.");
                 }
                 else {
-                    $this->app->user()->setMessage("Voiture retirée des favorites.");
+                    $this->app->user->setMessage("Voiture retirée des favorites.");
                 }
             }
             else {
-                $this->app->user()->setMessage("Erreur: Voiture introuvable en base de données.", true);
+                $this->app->user->setMessage("Erreur: Voiture introuvable en base de données.", true);
             }
         }
         else {
-            $this->app->user()->setMessage("Erreur: Jeton de sécurité invalide.", true);
+            $this->app->user->setMessage("Erreur: Jeton de sécurité invalide.", true);
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_cars']);
+        $this->app->httpResponse->redirect(Link::$setting['url_cars']);
     }
 
     /**
@@ -195,7 +195,7 @@ class AccController extends BackController
         $security = $request->getFromGet('security');
         $idCar = $request->getFromGet('idCar');
 
-        if (strcmp($security, $this->app->user()->get('security')) == 0) {
+        if (strcmp($security, $this->app->user->get('security')) == 0) {
             $carMan = $this->modelFactory->create('Cars');
 
             if ($car = $carMan->searchById($idCar)) {
@@ -203,17 +203,17 @@ class AccController extends BackController
                     throw new \Exception("Erreur de communication avec la base de données.");
                 }
 
-                $this->app->user()->setMessage("Enregistrement supprimé avec succès.");
+                $this->app->user->setMessage("Enregistrement supprimé avec succès.");
             }
             else {
-                $this->app->user()->setMessage("Erreur: Voiture introuvable en base de données.", true);
+                $this->app->user->setMessage("Erreur: Voiture introuvable en base de données.", true);
             }
         }
         else {
-            $this->app->user()->setMessage("Erreur: Jeton de sécurité invalide.", true);
+            $this->app->user->setMessage("Erreur: Jeton de sécurité invalide.", true);
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_cars']);
+        $this->app->httpResponse->redirect(Link::$setting['url_cars']);
     }
 
     /**
@@ -256,18 +256,18 @@ class AccController extends BackController
                         throw new \Exception("Erreur de communication avec la base de données.");
                     }
 
-                    $this->app()->user()->setMessage("Circuit ajouté avec success.");
+                    $this->app->user->setMessage("Circuit ajouté avec success.");
                 }
                 else {
-                    $this->app()->user()->setMessage("Erreur! Aucune modification effectuée.", true);
+                    $this->app->user->setMessage("Erreur! Aucune modification effectuée.", true);
                 }
             }
             else {
-                $this->app()->user()->setMessage("Circuit déjà présent dans la base de données.", true);
+                $this->app->user->setMessage("Circuit déjà présent dans la base de données.", true);
             }
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_circuits']);
+        $this->app->httpResponse->redirect(Link::$setting['url_circuits']);
     }
 
     /**
@@ -282,16 +282,16 @@ class AccController extends BackController
         $security = $request->getFromGet('security');
         $idCircuit = $request->getFromGet('idCircuit');
 
-        if(strcmp($security, $this->app->user()->get('security')) != 0) {
-            $this->app->user()->setMessage("Erreur: Jeton de sécurité invalide.", true);
-            $this->app->httpResponse()->redirect(Link::$setting['url_circuit']);
+        if(strcmp($security, $this->app->user->get('security')) != 0) {
+            $this->app->user->setMessage("Erreur: Jeton de sécurité invalide.", true);
+            $this->app->httpResponse->redirect(Link::$setting['url_circuit']);
         }
 
         $circuitMan = $this->modelFactory->create('Circuits');
 
         if(!$datas['circuit'] = $circuitMan->searchById($idCircuit)) {
-            $this->app->user()->setMessage("Erreur: Circuit introuvable en base de données.", true);
-            $this->app->httpResponse()->redirect(Link::$setting['url_circuit']);
+            $this->app->user->setMessage("Erreur: Circuit introuvable en base de données.", true);
+            $this->app->httpResponse->redirect(Link::$setting['url_circuit']);
         }
 
         $this->view->setData($datas);
@@ -309,9 +309,9 @@ class AccController extends BackController
         $security = $request->getFromGet('security');
         $idCircuit = $request->getFromGet('idCircuit');
 
-        if(strcmp($security, $this->app->user()->get('security')) != 0) {
-            $this->app->user()->setMessage("Erreur: Jeton de sécurité invalide.", true);
-            $this->app->httpResponse()->redirect(Link::$setting['url_circuit']);
+        if(strcmp($security, $this->app->user->get('security')) != 0) {
+            $this->app->user->setMessage("Erreur: Jeton de sécurité invalide.", true);
+            $this->app->httpResponse->redirect(Link::$setting['url_circuit']);
         }
 
         if ($request->formIsSubmit()) {
@@ -319,8 +319,8 @@ class AccController extends BackController
             $datas['name'] = $request->getFromPost('circuit');
 
             if ($circuitMan->searchName($datas['name'])) {
-                $this->app()->user()->setMessage("Circuit déjà présent dans la base de données.", true);
-                $this->app->httpResponse()->redirect(Link::$setting['url_editCircuit'] . $security . "-" . $idCircuit);
+                $this->app->user->setMessage("Circuit déjà présent dans la base de données.", true);
+                $this->app->httpResponse->redirect(Link::$setting['url_editCircuit'] . $security . "-" . $idCircuit);
             }
             
             if($circuit = $circuitMan->searchById($idCircuit)) {
@@ -331,18 +331,18 @@ class AccController extends BackController
                         throw new \Exception("Erreur de communication avec la base de données.");
                     }
 
-                    $this->app()->user()->setMessage("Circuit modifié avec success.");
+                    $this->app->user->setMessage("Circuit modifié avec success.");
                 }
                 else {
-                    $this->app()->user()->setMessage("Erreur! Aucune modification effectuée.");
+                    $this->app->user->setMessage("Erreur! Aucune modification effectuée.");
                 }
             }
             else {
-                $this->app->user()->setMessage("Erreur: Circuit introuvable en base de données.", true);
+                $this->app->user->setMessage("Erreur: Circuit introuvable en base de données.", true);
             }
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_circuits']);
+        $this->app->httpResponse->redirect(Link::$setting['url_circuits']);
     }
 
     /**
@@ -357,7 +357,7 @@ class AccController extends BackController
         $security = $request->getFromGet('security');
         $idCircuit = $request->getFromGet('idCircuit');
 
-        if (strcmp($security, $this->app->user()->get('security')) == 0) {
+        if (strcmp($security, $this->app->user->get('security')) == 0) {
             $circuitMan = $this->modelFactory->create('Circuits');
 
             if ($circuit = $circuitMan->searchById($idCircuit)) {
@@ -365,17 +365,17 @@ class AccController extends BackController
                     throw new \Exception("Erreur de communication avec la base de données.");
                 }
 
-                $this->app->user()->setMessage("Enregistrement supprimé avec succès.");
+                $this->app->user->setMessage("Enregistrement supprimé avec succès.");
             }
             else {
-                $this->app->user()->setMessage("Erreur: Voiture introuvable en base de données.", true);
+                $this->app->user->setMessage("Erreur: Voiture introuvable en base de données.", true);
             }
         }
         else {
-            $this->app->user()->setMessage("Erreur: Jeton de sécurité invalide.", true);
+            $this->app->user->setMessage("Erreur: Jeton de sécurité invalide.", true);
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_circuits']);
+        $this->app->httpResponse->redirect(Link::$setting['url_circuits']);
     }
 
     /**
@@ -477,15 +477,15 @@ class AccController extends BackController
 
             if ($consumption->isValid()) {
                 if ($consoMan->save($consumption)) {
-                    $this->app()->user()->setMessage("Consommation ajoutée avec success.");
+                    $this->app->user->setMessage("Consommation ajoutée avec success.");
                 }
             }
             else {
-                $this->app()->user()->setMessage("Erreur! Aucune modification effectuée.");
+                $this->app->user->setMessage("Erreur! Aucune modification effectuée.");
             }
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_admin']);
+        $this->app->httpResponse->redirect(Link::$setting['url_admin']);
     }
 
     /**
@@ -500,7 +500,7 @@ class AccController extends BackController
         $security = $request->getFromGet('security');
         $idConsumption = $request->getFromGet('idConsumption');
 
-        if (strcmp($security, $this->app->user()->get('security')) == 0) {
+        if (strcmp($security, $this->app->user->get('security')) == 0) {
             $consoMan = $this->modelFactory->create('Consumptions');
 
             if ($consumption = $consoMan->searchById($idConsumption)) {
@@ -508,17 +508,17 @@ class AccController extends BackController
                     throw new \Exception("Erreur de communication avec la base de données.");
                 }
 
-                $this->app->user()->setMessage("Enregistrement supprimé avec succès.");
+                $this->app->user->setMessage("Enregistrement supprimé avec succès.");
             }
             else {
-                $this->app->user()->setMessage("Erreur: Consommation introuvable en base de données.", true);
+                $this->app->user->setMessage("Erreur: Consommation introuvable en base de données.", true);
             }
         }
         else {
-            $this->app->user()->setMessage("Erreur: Jeton de sécurité invalide.", true);
+            $this->app->user->setMessage("Erreur: Jeton de sécurité invalide.", true);
         }
 
-        $this->app->httpResponse()->redirect(Link::$setting['url_admin']);
+        $this->app->httpResponse->redirect(Link::$setting['url_admin']);
     }
 
     /**
@@ -558,7 +558,7 @@ class AccController extends BackController
                 $consoMan->save($consumption);
             }
 
-            $this->app->httpResponse()->redirect(Link::$setting['url_insert']);
+            $this->app->httpResponse->redirect(Link::$setting['url_insert']);
         }
 
         $this->view->setData($datas);
@@ -573,8 +573,8 @@ class AccController extends BackController
      */
     public function executeDeconnection(HTTPRequest $request): void
     {
-        $this->app->user()->setAuthenticated(false);
-        $this->app->httpResponse()->redirect(Link::$setting['url_index']);
+        $this->app->user->setAuthenticated(false);
+        $this->app->httpResponse->redirect(Link::$setting['url_index']);
     }
 
 }
