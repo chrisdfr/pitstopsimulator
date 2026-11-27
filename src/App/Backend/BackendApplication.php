@@ -15,7 +15,6 @@ use ChrisDfr\Framework\Config\Config;
 use ChrisDfr\Framework\Config\Link;
 use ChrisDfr\Framework\Factories\DBFactory;
 use ChrisDfr\Framework\Factories\Enums\DatabaseAPI;
-use ChrisDfr\Framework\Handlers\DisplayErrors;
 use ChrisDfr\Framework\Handlers\Enums\State;
 
 class BackendApplication extends Application
@@ -28,15 +27,27 @@ class BackendApplication extends Application
 		parent::__construct($rootir, __DIR__);
 		
 		// Affichage des erreus et enregistrement dans un fichier
-		DisplayErrors::displayErrors(State::On);
-		DisplayErrors::logErrors(State::On);
-		DisplayErrors::errorLog($this->rootDir . str_replace('/', DIRECTORY_SEPARATOR, '/log/error_log.log'));
+		$this->errorsHandler->displayErrors(State::On);
+		$this->errorsHandler->logErrors(State::On);
+		$this->errorsHandler->errorLog($this->rootDir . str_replace('/', DIRECTORY_SEPARATOR, '/log/error_log.log'));
 
-		// Fichier de configuration
+		// Chargement des fichiers de configuration
 		$configFile = $this->rootDir . str_replace('/', DIRECTORY_SEPARATOR, "/config/conf.json");
 		Config::load($configFile);
 		$linkFile = $this->rootDir . str_replace('/', DIRECTORY_SEPARATOR, "/config/link.json");
 		Link::load($linkFile);
+
+		// Enregistrement des exceptions dans un fichier
+		$this->errorsHandler->filename = $this->rootDir . str_replace('/', DIRECTORY_SEPARATOR, "/log/errors.log");
+
+		// Dans quel envirennement sommes nous ?
+		if(Config::$setting['global']['environment'] == "prod") {
+			$this->errorsHandler->displayErrors(State::Off);
+			$this->errorsHandler->view = "unknownError";
+		}
+		else {
+			$this->errorsHandler->view = "detectedError";
+		}
 
 		// Connexion à la base de données
 		$this->dbFactory = new DBFactory(DatabaseAPI::from(Config::$vars['database']['api']),
