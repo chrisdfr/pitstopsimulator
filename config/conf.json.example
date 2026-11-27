@@ -6,7 +6,8 @@
         "password": ""
     },
     "global": {
-        "installed": false
+        "installed": false,
+        "environment": "dev"
     },
     "backend": {
         "admin": "admin",
