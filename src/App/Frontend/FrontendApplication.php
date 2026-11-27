@@ -50,10 +50,10 @@ class FrontendApplication extends Application
 		}
 
 		// Connexion à la base de données
-		$this->dbFactory = new DBFactory(DatabaseAPI::from(Config::$vars['database']['api']),
-															Config::$vars['database']['dbname'], 
-															Config::$vars['database']['username'],
-															Config::$vars['database']['password']);
+		$this->dbFactory = new DBFactory(DatabaseAPI::from(Config::$setting['database']['api']),
+															Config::$setting['database']['dbname'], 
+															Config::$setting['database']['username'],
+															Config::$setting['database']['password']);
 	}
 
 	/**
@@ -63,7 +63,7 @@ class FrontendApplication extends Application
 	 */
 	public function run(): void
 	{
-		if(Config::$vars['global']['installed']) {
+		if(Config::$setting['global']['installed']) {
 			$controller = $this->getController(__NAMESPACE__);
 		}
 		else {
