@@ -4,56 +4,21 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "129af9d48a8e90ebccffdb2188284259",
+    "content-hash": "6cd820a8be8b3058b1fef93d6d35ab62",
     "packages": [
         {
-            "name": "chrisdfr/digitalchaintest",
-            "version": "v1.0.3",
+            "name": "chrisdfr/framework",
+            "version": "v1.5.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/chrisdfr/digitalchaintest.git",
-                "reference": "b5a0bb6f185c571d94d3e6bd5f7673ecbada326d"
+                "url": "https://github.com/chrisdfr/framework.git",
+                "reference": "111af3e784894599ed65480e0ae51ecd0c5be5a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chrisdfr/digitalchaintest/zipball/b5a0bb6f185c571d94d3e6bd5f7673ecbada326d",
-                "reference": "b5a0bb6f185c571d94d3e6bd5f7673ecbada326d",
+                "url": "https://api.github.com/repos/chrisdfr/framework/zipball/111af3e784894599ed65480e0ae51ecd0c5be5a6",
+                "reference": "111af3e784894599ed65480e0ae51ecd0c5be5a6",
                 "shasum": ""
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "ChrisDfr\\DigitalChainTest\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "LGPL-2.1-only"
-            ],
-            "authors": [
-                {
-                    "name": "Christophe Dufour",
-                    "email": "chrisdfr@proximus.be"
-                }
-            ],
-            "description": "Permet de tester les nombres provenant de formulaire HTLM",
-            "keywords": [
-                "form",
-                "test"
-            ],
-            "support": {
-                "issues": "https://github.com/chrisdfr/digitalchaintest/issues",
-                "source": "https://github.com/chrisdfr/digitalchaintest/tree/v1.0.3"
-            },
-            "time": "2026-11-22T23:30:01+00:00"
-        },
-        {
-            "name": "chrisdfr/framework",
-            "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "/var/www/html/blackfox/framework",
-                "reference": "3363e7f2f48dbb35165d36eadeed8418a035e11a"
             },
             "require": {
                 "php": ">=8.4",
@@ -62,13 +27,13 @@
             "require-dev": {
                 "symfony/var-dumper": "^7.1"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
                     "ChrisDfr\\Framework\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "LGPL-2.1-or-later"
             ],
@@ -83,7 +48,12 @@
                 "blackfox",
                 "framework"
             ],
-            "time": "2026-11-26T15:45:43+00:00"
+            "support": {
+                "issues": "https://github.com/chrisdfr/framework/issues",
+                "source": "https://github.com/chrisdfr/framework/tree/v1.5.0"
+            },
+            "time": "2026-11-28T13:14:52+00:00",
+            "published-time": "2026-11-28T13:16:24+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -237,7 +207,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00"
+            "time": "2026-04-10T16:19:22+00:00",
+            "published-time": "2026-04-26T14:44:50+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
@@ -402,7 +373,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00"
+            "time": "2026-11-24T12:48:40+00:00",
+            "published-time": "2026-11-24T12:48:53+00:00"
         }
     ],
     "packages-dev": [
@@ -496,12 +468,10 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "chrisdfr/framework": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
