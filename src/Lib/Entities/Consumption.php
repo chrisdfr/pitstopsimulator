@@ -10,6 +10,7 @@
 namespace Lib\Entities;
 
 use ChrisDfr\Framework\Entities\Entity;
+use DateTime;
 
 class Consumption extends Entity
 {
@@ -24,7 +25,7 @@ class Consumption extends Entity
     // Valeur de la consommation
     protected float $value;
     // Date de la dernière mise à jour
-    protected \DateTime|null $update_time;
+    protected DateTime|null $update_time;
 
     /**
      * Retourne la valeur de id_car
@@ -61,7 +62,7 @@ class Consumption extends Entity
      * 
      * @return DateTime|null
      */
-    public function update_time(): \DateTime|null
+    public function update_time(): DateTime|null
     {
         return $this->update_time;
     }
@@ -73,10 +74,10 @@ class Consumption extends Entity
      * 
      * @return void
      */
-    public function setId_car(int $id_car): void
+    public function setId_car(int|string $id_car): void
     {
-        if($id_car > 0) {
-            $this->id_car = $id_car;
+        if((int)$id_car > 0) {
+            $this->id_car = (int)$id_car;
         }
     }
 
@@ -87,24 +88,24 @@ class Consumption extends Entity
      * 
      * @return void
      */
-    public function setId_circuit(int $id_circuit): void
+    public function setId_circuit(int|string $id_circuit): void
     {
-        if($id_circuit > 0) {
-            $this->id_circuit = $id_circuit;
+        if((int)$id_circuit > 0) {
+            $this->id_circuit = (int)$id_circuit;
         }
     }
 
     /**
      * Modifie la valeur de value
      * 
-     * @param int|float $value
+     * @param int|float|string $value
      * 
      * @return void
      */
-    public function setValue(int|float $value): void
+    public function setValue(int|float|string $value): void
     {
-        if($value >= 1 && $value <= 15) {
-            $this->value = $value;
+        if((float)$value >= 1 && (float)$value <= 15) {
+            $this->value = (float)$value;
         }
     }
 
@@ -118,7 +119,7 @@ class Consumption extends Entity
     public function setUpdate_time(string|null $update_time): void
     {
         if(!is_null($update_time)) {
-            $update_time = new \DateTime($update_time);
+            $update_time = new DateTime($update_time);
         }
 
         $this->update_time = $update_time;

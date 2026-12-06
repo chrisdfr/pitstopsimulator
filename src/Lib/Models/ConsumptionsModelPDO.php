@@ -99,11 +99,12 @@ class ConsumptionsModelPDO extends ConsumptionsModel
         $sql = "select * from consumptions where id=?";
 
         $request = $this->execute($sql, [$id]);
-        $request->setFetchMode(\PDO::FETCH_CLASS, 'Lib\Entities\Consumption');
+        //$request->setFetchMode(\PDO::FETCH_CLASS, 'Lib\Entities\Consumption');
+        $request->setFetchMode(\PDO::FETCH_ASSOC);
         $datas = $request->fetch();
         $request->closeCursor();
 
-        return $datas;
+        return new Consumption($datas);
     }
 
 
