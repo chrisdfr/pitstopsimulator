@@ -41,13 +41,17 @@ class FrontendApplication extends Application
 		$this->errorsHandler->filename = $this->rootDir . str_replace('/', DIRECTORY_SEPARATOR, "/log/errors.log");
 
 		// Dans quel envirennement sommes nous ?
+		if(Config::$setting['global']['environment'] == "dev") {
+			$this->errorsHandler->view = "detectedError";
+		}
+
 		if(Config::$setting['global']['environment'] == "prod") {
 			$this->errorsHandler->displayErrors(State::Off);
 			$this->errorsHandler->view = "unknownError";
 		}
-		else {
-			$this->errorsHandler->view = "detectedError";
-		}
+
+		$this->errorsHandler->setErrorHandler();
+		$this->errorsHandler->setExceptionHandler();
 
 		// Connexion à la base de données
 		$this->dbFactory = new DBFactory(DatabaseAPI::from(Config::$setting['database']['api']),
