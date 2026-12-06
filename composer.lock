@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "chrisdfr/framework",
-            "version": "v1.5.0",
+            "version": "v1.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/chrisdfr/framework.git",
-                "reference": "111af3e784894599ed65480e0ae51ecd0c5be5a6"
+                "reference": "8815e5237b31e33a894a336de81856ee96b39989"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chrisdfr/framework/zipball/111af3e784894599ed65480e0ae51ecd0c5be5a6",
-                "reference": "111af3e784894599ed65480e0ae51ecd0c5be5a6",
+                "url": "https://api.github.com/repos/chrisdfr/framework/zipball/8815e5237b31e33a894a336de81856ee96b39989",
+                "reference": "8815e5237b31e33a894a336de81856ee96b39989",
                 "shasum": ""
             },
             "require": {
@@ -50,10 +50,10 @@
             ],
             "support": {
                 "issues": "https://github.com/chrisdfr/framework/issues",
-                "source": "https://github.com/chrisdfr/framework/tree/v1.5.0"
+                "source": "https://github.com/chrisdfr/framework/tree/v1.5.1"
             },
-            "time": "2026-11-28T13:14:52+00:00",
-            "published-time": "2026-11-28T13:16:24+00:00"
+            "time": "2026-12-06T12:40:45+00:00",
+            "published-time": "2026-12-06T12:53:45+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -124,7 +124,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00"
+            "time": "2026-09-16T14:15:10+00:00",
+            "published-time": "2026-11-04T11:25:34+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -212,16 +213,16 @@
         },
         {
             "name": "symfony/polyfill-mbstring",
-            "version": "v1.43.3",
+            "version": "v1.44.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-mbstring.git",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/122889ed24dc000165bcbfd77ec412f15cbdfc6a",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a",
+                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/405fab322b57b5de45db8af1b1ef00d2190c8637",
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637",
                 "shasum": ""
             },
             "require": {
@@ -273,7 +274,7 @@
                 "shim"
             ],
             "support": {
-                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.43.3"
+                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.44.1"
             },
             "funding": [
                 {
@@ -293,7 +294,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-28T09:35:49+00:00"
+            "time": "2026-12-05T12:29:41+00:00",
+            "published-time": "2026-12-05T15:40:28+00:00"
         },
         {
             "name": "twig/twig",
@@ -463,7 +465,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-12T10:19:45+00:00"
+            "time": "2026-11-12T10:19:45+00:00",
+            "published-time": "2026-11-25T09:25:05+00:00"
         }
     ],
     "aliases": [],
